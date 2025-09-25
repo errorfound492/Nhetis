@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Coverage Calculator - HealthCare Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthCare Portal</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="registration.html" class="nav-link">Register</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="symptoms.html" class="nav-link">Symptoms</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content" style="margin-top: 80px; padding: 2rem 0;">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-shield-alt text-primary"></i>
+                    Insurance Coverage Calculator
+                </h1>
+                <p class="page-subtitle">Calculate your insurance coverage and get detailed reports for medical treatments</p>
+            </div>
+
+            <!-- Patient Selection -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="card-title">Select Patient</h3>
+                </div>
+                <div class="form-group">
+                    <select id="insurancePatientSelector" class="form-select">
+                        <option value="">Select a patient...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Insurance Information Form -->
+            <div id="insuranceFormSection">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Insurance Information</h3>
+                    </div>
+                    <form id="insuranceForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="insuranceProvider">Insurance Provider *</label>
+                                <input type="text" id="insuranceProvider" class="form-input" required placeholder="e.g., Blue Cross Blue Shield">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="policyNumber">Policy Number *</label>
+                                <input type="text" id="policyNumber" class="form-input" required placeholder="Policy number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="planType">Plan Type *</label>
+                                <select id="planType" class="form-select" required>
+                                    <option value="">Select Plan Type</option>
+                                    <option value="hmo">HMO (Health Maintenance Organization)</option>
+                                    <option value="ppo">PPO (Preferred Provider Organization)</option>
+                                    <option value="epo">EPO (Exclusive Provider Organization)</option>
+                                    <option value="pos">POS (Point of Service)</option>
+                                    <option value="hdhp">HDHP (High Deductible Health Plan)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="deductible">Annual Deductible ($)</label>
+                                <input type="number" id="deductible" class="form-input" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="copayAmount">Copay Amount ($)</label>
+                                <input type="number" id="copayAmount" class="form-input" min="0" placeholder="20">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="coinsurancePercent">Coinsurance (%)</label>
+                                <input type="number" id="coinsurancePercent" class="form-input" min="0" max="100" placeholder="20">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Treatment Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Treatment Information</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="treatmentType">Treatment Type *</label>
+                            <select id="treatmentType" class="form-select" required>
+                                <option value="">Select Treatment Type</option>
+                                <option value="consultation">Doctor Consultation</option>
+                                <option value="diagnostic">Diagnostic Tests</option>
+                                <option value="surgery">Surgery/Procedure</option>
+                                <option value="emergency">Emergency Care</option>
+                                <option value="specialist">Specialist Visit</option>
+                                <option value="therapy">Physical Therapy</option>
+                                <option value="medication">Medication</option>
+                                <option value="dental">Dental Care</option>
+                                <option value="vision">Vision Care</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="treatmentCost">Treatment Cost ($) *</label>
+                            <input type="number" id="treatmentCost" class="form-input" min="0" required placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="providerNetwork">Provider Network</label>
+                            <select id="providerNetwork" class="form-select">
+                                <option value="in-network">In-Network</option>
+                                <option value="out-network">Out-of-Network</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="treatmentDate">Treatment Date</label>
+                            <input type="date" id="treatmentDate" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="treatmentDescription">Treatment Description</label>
+                        <textarea id="treatmentDescription" class="form-textarea" rows="3" placeholder="Describe the treatment or procedure..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Insurance Document Upload -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Upload Insurance Documents (Optional)</h3>
+                    </div>
+                    <div class="file-upload-area" id="insuranceFileUploadArea">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">
+                            Upload insurance card, policy documents, or medical bills
+                        </div>
+                        <div class="file-upload-text" style="font-size: 0.9rem;">
+                            Drag and drop or click to browse (PDF, JPG, PNG)
+                        </div>
+                        <input type="file" id="insuranceFileInput" class="file-upload-input" multiple accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <div id="insuranceUploadedFiles" class="mt-2"></div>
+                </div>
+
+                <!-- Calculate Button -->
+                <div class="text-center">
+                    <button type="button" id="calculateCoverageBtn" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calculator"></i>
+                        Calculate Coverage
+                    </button>
+                </div>
+            </div>
+
+            <!-- Coverage Results -->
+            <div id="coverageResults" class="card mt-3 hidden">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Coverage Calculation Results
+                    </h3>
+                </div>
+                <div id="coverageContent">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/insurance.js"></script>
+</body>
+</html>

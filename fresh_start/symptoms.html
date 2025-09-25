@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Assessment - HealthCare Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthCare Portal</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="registration.html" class="nav-link">Register</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="insurance.html" class="nav-link">Insurance</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content" style="margin-top: 80px; padding: 2rem 0;">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-stethoscope text-primary"></i>
+                    Symptom Assessment
+                </h1>
+                <p class="page-subtitle">AI-powered symptom checker with personalized health recommendations</p>
+            </div>
+
+            <!-- Patient Selection -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="card-title">Select Patient</h3>
+                </div>
+                <div class="form-group">
+                    <select id="symptomPatientSelector" class="form-select">
+                        <option value="">Select a patient...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Symptom Checker Interface -->
+            <div id="symptomCheckerSection" class="hidden">
+                <!-- Chat Interface -->
+                <div class="symptom-chat-container">
+                    <div class="chat-header">
+                        <h3>
+                            <i class="fas fa-robot"></i>
+                            AI Health Assistant
+                        </h3>
+                        <p>I'll help you assess your symptoms step by step</p>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be added here -->
+                    </div>
+
+                    <div class="chat-input-container">
+                        <form id="symptomForm" class="chat-form">
+                            <div class="input-group">
+                                <input type="text" id="symptomInput" class="form-input" placeholder="Describe your symptoms..." disabled>
+                                <button type="submit" class="btn btn-primary" id="sendButton" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Option buttons will be added here -->
+                        <div id="optionButtons" class="option-buttons"></div>
+                    </div>
+                </div>
+
+                <!-- Assessment Results -->
+                <div id="assessmentResults" class="card mt-3 hidden">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clipboard-list"></i>
+                            Assessment Summary
+                        </h3>
+                    </div>
+                    <div id="assessmentContent">
+                        <!-- Assessment results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Assessment Button -->
+            <div id="startAssessmentSection" class="text-center">
+                <button id="startAssessmentBtn" class="btn btn-primary btn-lg" disabled>
+                    <i class="fas fa-play"></i>
+                    Start Symptom Assessment
+                </button>
+                <p class="text-secondary mt-2">Please select a patient first</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/symptoms.js"></script>
+</body>
+</html>
